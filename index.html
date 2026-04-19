@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Azuurra - Premium Earning Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        azuurra: {
+                            green: '#10B981',
+                            dark: '#0F172A',
+                            gold: '#F59E0B',
+                            light: '#F3F4F6',
+                            accent: '#059669'
+                        }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'slide-up': 'slideUp 0.5s ease-out',
+                        'fade-in': 'fadeIn 0.3s ease-out'
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        slideUp: {
+                            '0%': { transform: 'translateY(20px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' },
+                        },
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #10B981 0%, #F59E0B 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(16, 185, 129, 0.2);
+        }
+        
+        .nav-link {
+            position: relative;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background: linear-gradient(90deg, #10B981, #F59E0B);
+            transition: width 0.3s;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .package-card {
+            background: linear-gradient(145deg, #1e293b 0%, #0f172a 100%);
+            border: 1px solid rgba(245, 158, 11, 0.2);
+        }
+        
+        .package-card:hover {
+            border-color: rgba(245, 158, 11, 0.6);
+            box-shadow: 0 0 30px rgba(245, 158, 11, 0.2);
+        }
+        
+        .btn-gold {
+            background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-gold:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(245, 158, 11, 0.4);
+        }
+        
+        .btn-green {
+            background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-green:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(16, 185, 129, 0.4);
+        }
+        
+        .status-badge {
+            animation: pulse 2s infinite;
+        }
+        
+        .scroll-hidden::-webkit-scrollbar {
+            display: none;
+        }
+        .scroll-hidden {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        
+        .payment-card {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            border: 2px solid #10B981;
+        }
+    </style>
+</head>
+<body class="bg-slate-900 text-white overflow-x-hidden">
+
+    <!-- WhatsApp Float Button -->
+    <a href="https://wa.me/2348143748158" target="_blank" class="fixed bottom-6 right-6 z-50 bg-green-500 hover:bg-green-600 text-white p-4 rounded-full shadow-2xl transition-all duration-300 hover:scale-110 flex items-center gap-2 group">
+        <i class="fab fa-whatsapp text-2xl"></i>
+        <span class="max-w-0 overflow-hidden group-hover:max-w-xs transition-all duration-300 whitespace-nowrap">Chat Support</span>
+    </a>
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-40 transition-all duration-300 bg-slate-900/90 backdrop-blur-md border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-gradient-to-br from-azuurra-green to-azuurra-gold rounded-lg flex items-center justify-center">
+                        <span class="text-xl font-bold text-white">A</span>
+                    </div>
+                    <span class="text-2xl font-bold gradient-text">Azuurra</span>
+                </div>
+                
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="#home" class="nav-link text-gray-300 hover:text-white transition">Home</a>
+                    <a href="#packages" class="nav-link text-gray-300 hover:text-white transition">Packages</a>
+                    <a href="#how-it-works" class="nav-link text-gray-300 hover:text-white transition">How It Works</a>
+                    <a href="#support" class="nav-link text-gray-300 hover:text-white transition">Support</a>
+                </div>
+
+                <div class="flex items-center gap-4" id="auth-buttons">
+                    <button onclick="showModal('login')" class="text-gray-300 hover:text-white transition">Login</button>
+                    <button onclick="showModal('register')" class="btn-gold px-6 py-2 rounded-full font-semibold text-white">Get Started</button>
+                </div>
+
+                <div class="hidden items-center gap-4" id="user-menu">
+                    <button onclick="toggleDashboard()" class="flex items-center gap-2 bg-slate-800 px-4 py-2 rounded-full hover:bg-slate-700 transition">
+                        <div class="w-8 h-8 bg-gradient-to-br from-azuurra-green to-azuurra-gold rounded-full flex items-center justify-center">
+                            <i class="fas fa-user text-sm"></i>
+                        </div>
+                        <span id="user-name-display" class="text-sm font-medium">User</span>
+                    </button>
+                    <button onclick="logout()" class="text-gray-400 hover:text-white"><i class="fas fa-sign-out-alt"></i></button>
+                </div>
+
+                <button class="md:hidden text-2xl" onclick="toggleMobileMenu()">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="fixed inset-0 z-30 bg-slate-900 transform translate-x-full transition-transform duration-300 md:hidden">
+        <div class="p-8">
+            <button onclick="toggleMobileMenu()" class="absolute top-6 right-6 text-2xl">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="flex flex-col gap-6 mt-12">
+                <a href="#home" onclick="toggleMobileMenu()" class="text-2xl font-semibold">Home</a>
+                <a href="#packages" onclick="toggleMobileMenu()" class="text-2xl font-semibold">Packages</a>
+                <a href="#how-it-works" onclick="toggleMobileMenu()" class="text-2xl font-semibold">How It Works</a>
+                <a href="#support" onclick="toggleMobileMenu()" class="text-2xl font-semibold">Support</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main id="main-content">
+        <!-- Hero Section -->
+        <section id="home" class="relative min-h-screen flex items-center pt-20 overflow-hidden">
+            <div class="absolute inset-0 bg-[url('data:image/svg+xml,%3Csvg width=\'60\' height=\'60\' viewBox=\'0 0 60 60\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'none\' fill-rule=\'evenodd\'%3E%3Cg fill=\'%2310B981\' fill-opacity=\'0.05\'%3E%3Cpath d=\'M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')] opacity-20"></div>
+            
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="grid lg:grid-cols-2 gap-12 items-center">
+                    <div class="animate-slide-up">
+                        <div class="inline-flex items-center gap-2 bg-azuurra-green/10 border border-azuurra-green/30 rounded-full px-4 py-2 mb-6">
+                            <span class="w-2 h-2 bg-azuurra-green rounded-full animate-pulse"></span>
+                            <span class="text-azuurra-green text-sm font-medium">Trusted by 10,000+ Nigerians</span>
+                        </div>
+                        <h1 class="text-5xl lg:text-7xl font-bold mb-6 leading-tight">
+                            Grow Your Wealth with <span class="gradient-text">Azuurra</span>
+                        </h1>
+                        <p class="text-xl text-gray-400 mb-8 leading-relaxed">
+                            Join Nigeria's most trusted earning platform. Purchase coupon codes, activate your packages, and start earning daily returns in Naira.
+                        </p>
+                        <div class="flex flex-wrap gap-4">
+                            <button onclick="showModal('register')" class="btn-gold px-8 py-4 rounded-full font-bold text-lg flex items-center gap-2">
+                                Start Earning Now <i class="fas fa-arrow-right"></i>
+                            </button>
+                            <button onclick="document.getElementById('packages').scrollIntoView({behavior: 'smooth'})" class="border-2 border-azuurra-green text-azuurra-green px-8 py-4 rounded-full font-bold text-lg hover:bg-azuurra-green hover:text-white transition">
+                                View Packages
+                            </button>
+                        </div>
+                        <div class="flex items-center gap-8 mt-12">
+                            <div>
+                                <div class="text-3xl font-bold text-azuurra-gold">₦500M+</div>
+                                <div class="text-gray-500 text-sm">Total Payouts</div>
+                            </div>
+                            <div class="w-px h-12 bg-gray-700"></div>
+                            <div>
+                                <div class="text-3xl font-bold text-azuurra-green">99.9%</div>
+                                <div class="text-gray-500 text-sm">Uptime</div>
+                            </div>
+                            <div class="w-px h-12 bg-gray-700"></div>
+                            <div>
+                                <div class="text-3xl font-bold text-white">24/7</div>
+                                <div class="text-gray-500 text-sm">Support</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="relative">
+                        <div class="absolute inset-0 bg-gradient-to-r from-azuurra-green to-azuurra-gold rounded-3xl blur-3xl opacity-20 animate-pulse"></div>
+                        <div class="relative glass-effect rounded-3xl p-8 animate-float">
+                            <div class="bg-slate-800 rounded-2xl p-6 mb-4">
+                                <div class="flex justify-between items-center mb-4">
+                                    <span class="text-gray-400">Total Balance</span>
+                                    <span class="text-azuurra-green text-sm"><i class="fas fa-circle text-xs mr-1"></i>Active</span>
+                                </div>
+                                <div class="text-4xl font-bold mb-2">₦<span id="demo-balance">125,000</span></div>
+                                <div class="flex items-center gap-2 text-green-400 text-sm">
+                                    <i class="fas fa-arrow-up"></i>
+                                    <span>+₦5,000 today</span>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="bg-slate-800/50 rounded-xl p-4">
+                                    <div class="text-gray-400 text-sm mb-1">Daily Earning</div>
+                                    <div class="text-xl font-bold text-azuurra-gold">₦5,000</div>
+                                </div>
+                                <div class="bg-slate-800/50 rounded-xl p-4">
+                                    <div class="text-gray-400 text-sm mb-1">Referrals</div>
+                                    <div class="text-xl font-bold text-azuurra-green">12</div>
+                                </div>
+                            </div>
+                            <div class="mt-4 bg-gradient-to-r from-azuurra-green/20 to-azuurra-gold/20 rounded-xl p-4 border border-azuurra-gold/30">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 bg-azuurra-gold rounded-full flex items-center justify-center">
+                                        <i class="fas fa-gift text-slate-900"></i>
+                                    </div>
+                                    <div>
+                                        <div class="font-semibold">Gold Package Active</div>
+                                        <div class="text-sm text-gray-400">Expires in 45 days</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Packages Section -->
+        <section id="packages" class="py-20 relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl font-bold mb-4">Investment <span class="gradient-text">Packages</span></h2>
+                    <p class="text-gray-400 max-w-2xl mx-auto">Choose from our carefully curated packages designed to maximize your earning potential. Each package offers daily returns and full capital protection.</p>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8" id="packages-grid">
+                    <!-- Packages will be dynamically inserted here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Payment Details Section -->
+        <section id="payment-info" class="py-20 bg-slate-800/50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold mb-4">Make Your <span class="gradient-text">Payment</span></h2>
+                    <p class="text-gray-400">Send payment to the account below, then upload proof for admin approval</p>
+                </div>
+                
+                <div class="max-w-md mx-auto payment-card rounded-2xl p-8">
+                    <div class="flex items-center justify-center mb-6">
+                        <div class="w-16 h-16 bg-azuurra-green/20 rounded-full flex items-center justify-center">
+                            <i class="fas fa-university text-azuurra-green text-2xl"></i>
+                        </div>
+                    </div>
+                    
+                    <h3 class="text-xl font-bold text-center mb-6">Payment Details</h3>
+                    
+                    <div class="space-y-4">
+                        <div class="bg-slate-900/50 rounded-lg p-4">
+                            <div class="text-gray-400 text-sm mb-1">Bank Name</div>
+                            <div class="text-lg font-semibold flex items-center gap-2">
+                                <i class="fas fa-building-columns text-azuurra-green"></i>
+                                Momo PSB
+                            </div>
+                        </div>
+                        
+                        <div class="bg-slate-900/50 rounded-lg p-4">
+                            <div class="text-gray-400 text-sm mb-1">Account Number</div>
+                            <div class="text-2xl font-bold font-mono text-azuurra-gold">8143748158</div>
+                            <button onclick="copyToClipboard('8143748158')" class="text-sm text-azuurra-green mt-2 hover:underline">
+                                <i class="fas fa-copy"></i> Copy Number
+                            </button>
+                        </div>
+                        
+                        <div class="bg-slate-900/50 rounded-lg p-4">
+                            <div class="text-gray-400 text-sm mb-1">Account Name</div>
+                            <div class="text-lg font-semibold">Jessica Ezekiel</div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-6 p-4 bg-azuurra-green/10 border border-azuurra-green/30 rounded-lg">
+                        <div class="flex items-start gap-3">
+                            <i class="fas fa-info-circle text-azuurra-green mt-1"></i>
+                            <div class="text-sm text-gray-300">
+                                <strong>Important:</strong> After payment, upload proof screenshot. Admin will approve and activate your coupon automatically.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works -->
+        <section id="how-it-works" class="py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl font-bold mb-4">How It <span class="gradient-text">Works</span></h2>
+                    <p class="text-gray-400">Get started in 4 simple steps</p>
+                </div>
+
+                <div class="grid md:grid-cols-4 gap-8">
+                    <div class="text-center group">
+                        <div class="w-20 h-20 mx-auto bg-gradient-to-br from-azuurra-green to-azuurra-green/50 rounded-2xl flex items-center justify-center mb-4 transform group-hover:scale-110 transition shadow-lg shadow-azuurra-green/20">
+                            <span class="text-3xl font-bold">1</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">Register</h3>
+                        <p class="text-gray-400 text-sm">Create your free account in seconds</p>
+                    </div>
+                    <div class="text-center group">
+                        <div class="w-20 h-20 mx-auto bg-gradient-to-br from-azuurra-gold to-azuurra-gold/50 rounded-2xl flex items-center justify-center mb-4 transform group-hover:scale-110 transition shadow-lg shadow-azuurra-gold/20">
+                            <span class="text-3xl font-b    <!-- Toast Notification -->
+    <div id="toast" class="fixed top-24 right-6 z-50 hidden transform translate-x-full transition-transform duration-300">
+        <div class="glass-effect rounded-xl p-4 border border-azuurra-green/30 flex items-center gap-3 shadow-2xl">
+            <div class="w-10 h-10 bg-azuurra-green/20 rounded-full flex items-center justify-center">
+                <i class="fas fa-check text-azuurra-green"></i>
+            </div>
+            <div>
+                <div class="font-semibold" id="toast-title">Success</div>
+                <div class="text-sm text-gray-400" id="toast-message">Operation completed</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data Models
+        const packages = [
+            { id: 'starter', name: 'Starter Package', price: 500, daily: 50, total: 1500, days: 30, color: 'from-gray-400 to-gray-600', icon: 'fa-seedling' },
+            { id: 'premium', name: 'Premium Package', price: 1300, daily: 150, total: 4500, days: 30, color: 'from-blue-400 to-blue-600', icon: 'fa-rocket' },
+            { id: 'diamond', name: 'Diamond Package', price: 2200, daily: 280, total: 8400, days: 30, color: 'from-cyan-400 to-cyan-600', icon: 'fa-gem' },
+            { id: 'ruby', name: 'Ruby Package', price: 3500, daily: 500, total: 15000, days: 30, color: 'from-red-400 to-red-600', icon: 'fa-fire' },
+            { id: 'redice', name: 'Red Ice Package', price: 5500, daily: 850, total: 25500, days: 30, color: 'from-rose-400 to-rose-600', icon: 'fa-snowflake' },
+            { id: 'gold', name: 'Gold Package', price: 10000, daily: 1700, total: 51000, days: 30, color: 'from-azuurra-gold to-yellow-600', icon: 'fa-crown' }
+        ];
+
+        // Bank account database for name detection (demo)
+        const bankDatabase = {
+            '8143748158': 'Jessica Ezekiel',
+            '0123456789': 'Demo User',
+            '1234567890': 'Test Account'
+        };
+
+        // Demo Data
+        let currentUser = null;
+        let users = [
+            { id: 1, name: 'Demo User', email: 'demo@azuurra.com', phone: '+2348012345678', balance: 125000, referralCode: 'AZU123', referrals: 12, referralEarnings: 15000, isAdmin: false, accountName: 'Demo User', bankName: 'GTBank', accountNumber: '0123456789' },
+            { id: 2, name: 'Admin User', email: 'admin@azuurra.com', password: 'admin123', balance: 0, isAdmin: true }
+        ];
+
+        let userPackages = [
+            { id: 1, userId: 1, packageId: 'gold', activatedAt: new Date(Date.now() - 15 * 24 * 60 * 60 * 1000), expiresAt: new Date(Date.now() + 15 * 24 * 60 * 60 * 1000), status: 'active', totalEarned: 25500 }
+        ];
+
+        let transactions = [
+            { id: 1, userId: 1, type: 'deposit', amount: 10000, status: 'completed', date: new Date(Date.now() - 20 * 24 * 60 * 60 * 1000), description: 'Gold Package Purchase' },
+            { id: 2, userId: 1, type: 'earning', amount: 1700, status: 'completed', date: new Date(Date.now() - 1 * 24 * 60 * 60 * 1000), description: 'Daily Earning - Gold' },
+            { id: 3, userId: 1, type: 'withdrawal', amount: 5000, status: 'completed', date: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000), description: 'Bank Transfer', fee: 50, accountName: 'Demo User', bankName: 'GTBank', accountNumber: '0123456789' }
+        ];
+
+        let coupons = [
+            { code: 'AZUU-STAR-001', packageId: 'starter', status: 'available', usedBy: null },
+            { code: 'AZUU-PREM-002', packageId: 'premium', status: 'available', usedBy: null },
+            { code: 'AZUU-GOLD-003', packageId: 'gold', status: 'used', usedBy: 1, usedAt: new Date() }
+        ];
+
+        let withdrawals = [
+            { id: 1, userId: 1, amount: 5000, status: 'completed', bank: 'GTBank', account: '0123456789', accountName: 'Demo User', fee: 50, requestedAt: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000), netAmount: 4950 }
+        ];
+
+        let paymentProofs = [
+            { id: 1, userId: 1, packageId: 'premium', amount: 1300, senderName: 'John Doe', status: 'pending', submittedAt: new Date() }
+        ];
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            renderPackages();
+            initCharts();
+            updateDemoData();
+        });
+
+        // Render Packages
+        function renderPackages() {
+            const grid = document.getElementById('packages-grid');
+            const dashGrid = document.getElementById('dashboard-packages-grid');
+            
+            const html = packages.map(pkg => `
+                <div class="package-card rounded-2xl p-6 card-hover relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br ${pkg.color} opacity-10 rounded-full -mr-16 -mt-16 transition group-hover:scale-150"></div>
+                    <div class="relative z-10">
+                        <div class="w-14 h-14 bg-gradient-to-br ${pkg.color} rounded-xl flex items-center justify-center mb-4 shadow-lg">
+                            <i class="fas ${pkg.icon} text-2xl text-white"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">${pkg.name}</h3>
+                        <div class="text-3xl font-bold text-azuurra-gold mb-4">₦${pkg.price.toLocaleString()}</div>
+                        
+                        <div class="space-y-3 mb-6">
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-400">Daily Earning</span>
+                                <span class="font-semibold text-azuurra-green">₦${pkg.daily.toLocaleString()}</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-400">Total Return</span>
+                                <span class="font-semibold">₦${pkg.total.toLocaleString()}</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-400">Duration</span>
+                                <span class="font-semibold">${pkg.days} Days</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-400">ROI</span>
+                                <span class="font-semibold text-azuurra-gold">${((pkg.total/pkg.price - 1) * 100).toFixed(0)}%</span>
+                            </div>
+                        </div>
+
+                        <button onclick="buyPackage('${pkg.id}')" class="w-full btn-gold py-3 rounded-xl font-semibold mb-3">
+                            Buy Now
+                        </button>
+                        <button onclick="showModal('payment-proof')" class="w-full border border-azuurra-green text-azuurra-green py-2 rounded-xl font-medium hover:bg-azuurra-green/10 transition text-sm">
+                            <i class="fas fa-receipt mr-1"></i>Upload Proof
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+            
+            if (grid) grid.innerHTML = html;
+            if (dashGrid) dashGrid.innerHTML = html;
+        }
+
+        // Modal Functions
+        function showModal(type) {
+            document.getElementById('modal-overlay').classList.remove('hidden');
+            document.querySelectorAll('.modal-content').forEach(m => m.classList.add('hidden'));
+            
+            if (type === 'login') document.getElementById('login-modal').classList.remove('hidden');
+            else if (type === 'register') document.getElementById('register-modal').classList.remove('hidden');
+            else if (type === 'activate-coupon') document.getElementById('activate-coupon-modal').classList.remove('hidden');
+            else if (type === 'payment-proof') document.getElementById('payment-proof-modal').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('modal-overlay').classList.add('hidden');
+            document.querySelectorAll('.modal-content').forEach(m => m.classList.add('hidden'));
+        }
+
+        function switchModal(type) {
+            closeModal();
+            setTimeout(() => showModal(type), 100);
+        }
+
+        // Auth Functions
+        function handleLogin(e) {
+            e.preventDefault();
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+            
+            const user = users.find(u => u.email === email) || users[0];
+            login(user);
+        }
+
+        function adminLogin() {
+            const admin = users.find(u => u.isAdmin);
+            if (admin) login(admin);
+        }
+
+        function handleRegister(e) {
+            e.preventDefault();
+            const name = document.getElementById('reg-name').value;
+            const email = document.getElementById('reg-email').value;
+            
+            const newUser = {
+                id: users.length + 1,
+                name: name,
+                email: email,
+                balance: 0,
+                referralCode: 'AZU' + Math.random().toString(36).substr(2, 6).toUpperCase(),
+                referrals: 0,
+                referralEarnings: 0,
+                isAdmin: false,
+                accountName: '',
+                bankName: '',
+                accountNumber: ''
+            };
+            
+            users.push(newUser);
+            login(newUser);
+            showToast('Success', 'Account created successfully!');
+        }
+
+        function login(user) {
+            currentUser = user;
+            closeModal();
+            
+            if (user.isAdmin) {
+                document.getElementById('main-content').classList.add('hidden');
+                document.getElementById('dashboard').classList.add('hidden');
+                document.getElementById('admin-panel').classList.remove('hidden');
+                initAdmin();
+            } else {
+                document.getElementById('main-content').classList.add('hidden');
+                document.getElementById('admin-panel').classList.add('hidden');
+                document.getElementById('dashboard').classList.remove('hidden');
+                initDashboard();
+            }
+            
+            document.getElementById('auth-buttons').classList.add('hidden');
+            document.getElementById('user-menu').classList.remove('hidden');
+            document.getElementById('user-menu').classList.add('flex');
+            document.getElementById('user-name-display').textContent = user.name;
+        }
+
+        function logout() {
+            currentUser = null;
+            document.getElementById('main-content').classList.remove('hidden');
+            document.getElementById('dashboard').classList.add('hidden');
+            document.getElementById('admin-panel').classList.add('hidden');
+            document.getElementById('auth-buttons').classList.remove('hidden');
+            document.getElementById('user-menu').classList.add('hidden');
+            document.getElementById('user-menu').classList.remove('flex');
+            window.scrollTo(0, 0);
+        }
+
+        function toggleDashboard() {
+            if (currentUser) {
+                if (currentUser.isAdmin) {
+                    document.getElementById('main-content').classList.add('hidden');
+                    document.getElementById('dashboard').classList.add('hidden');
+                    document.getElementById('admin-panel').classList.remove('hidden');
+                } else {
+                    document.getElementById('main-content').classList.add('hidden');
+                    document.getElementById('admin-panel').classList.add('hidden');
+                    document.getElementById('dashboard').classList.remove('hidden');
+                    initDashboard();
+                }
+            }
+        }
+
+        // Dashboard Functions
+        function initDashboard() {
+            if (!currentUser) return;
+            
+            document.getElementById('dash-username').textContent = currentUser.name;
+            document.getElementById('total-balance').textContent = currentUser.balance.toLocaleString();
+            document.getElementById('today-earning').textContent = calculateTodayEarning().toLocaleString();
+            document.getElementById('total-referrals').textContent = currentUser.referrals;
+            document.getElementById('active-packages-count').textContent = userPackages.filter(up => up.userId === currentUser.id && up.status === 'active').length;
+            document.getElementById('withdrawal-balance').textContent = currentUser.balance.toLocaleString();
+            document.getElementById('referral-link').value = `https://azuurra.com/ref/${currentUser.referralCode}`;
+            document.getElementById('referral-earnings').textContent = currentUser.referralEarnings.toLocaleString();
+            
+            renderUserPackages();
+            renderEarningsTable();
+            renderReferrals();
+            renderWithdrawalHistory();
+            renderDepositHistory();
+            updateCharts();
+        }
+
+        function calculateTodayEarning() {
+            const activePkgs = userPackages.filter(up => up.userId === currentUser.id && up.status === 'active');
+            return activePkgs.reduce((sum, up) => {
+                const pkg = packages.find(p => p.id === up.packageId);
+                return sum + (pkg ? pkg.daily : 0);
+            }, 0);
+        }
+
+        function renderUserPackages() {
+            const container = document.getElementById('user-packages-list');
+            const activePkgs = userPackages.filter(up => up.userId === currentUser.id && up.status === 'active');
+            
+            if (activePkgs.length === 0) {
+                container.innerHTML = '<div class="text-gray-400 text-center py-8">No active packages. Purchase a package to start earning!</div>';
+                return;
+            }
+            
+            container.innerHTML = activePkgs.map(up => {
+                const pkg = packages.find(p => p.id === up.packageId);
+                const daysLeft = Math.ceil((up.expiresAt - Date.now()) / (1000 * 60 * 60 * 24));
+                const progress = ((30 - daysLeft) / 30 * 100).toFixed(0);
+                
+                return `
+                    <div class="bg-slate-800/50 rounded-xl p-4 border border-slate-700">
+                        <div class="flex justify-between items-center mb-2">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 bg-gradient-to-br ${pkg.color} rounded-lg flex items-center justify-center">
+                                    <i class="fas ${pkg.icon} text-white"></i>
+                                </div>
+                                <div>
+                                    <div class="font-semibold">${pkg.name}</div>
+                                    <div class="text-xs text-gray-400">₦${pkg.daily.toLocaleString()}/day</div>
+                                </div>
+                            </div>
+                            <span class="status-badge px-3 py-1 bg-azuurra-green/20 text-azuurra-green rounded-full text-xs font-medium">Active</span>
+                        </div>
+                        <div class="mt-3">
+                            <div class="flex justify-between text-xs text-gray-400 mb-1">
+                                <span>Progress</span>
+                                <span>${daysLeft} days left</span>
+                            </div>
+                            <div class="w-full bg-slate-700 rounded-full h-2">
+                                <div class="bg-gradient-to-r from-azuurra-green to-azuurra-gold h-2 rounded-full transition-all duration-1000" style="width: ${progress}%"></div>
+                            </div>
+                        </div>
+                        <div class="flex justify-between mt-3 text-sm">
+                            <span class="text-gray-400">Earned: <span class="text-azuurra-gold font-semibold">₦${up.totalEarned.toLocaleString()}</span></span>
+                            <span class="text-gray-400">Total: <span class="text-white font-semibold">₦${pkg.total.toLocaleString()}</span></span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderEarningsTable() {
+            const tbody = document.getElementById('earnings-table-body');
+            const userTxns = transactions.filter(t => t.userId === currentUser.id && t.type === 'earning').slice(0, 10);
+            
+            tbody.innerHTML = userTxns.map(t => `
+                <tr class="border-b border-slate-800">
+                    <td class="py-3 text-sm">${t.date.toLocaleDateString()}</td>
+                    <td class="py-3 text-sm">${t.description}</td>
+                    <td class="py-3 text-sm text-azuurra-green font-semibold">+₦${t.amount.toLocaleString()}</td>
+                    <td class="py-3"><span class="px-2 py-1 bg-azuurra-green/20 text-azuurra-green rounded text-xs">Completed</span></td>
+                </tr>
+            `).join('');
+        }
+
+        function renderReferrals() {
+            const container = document.getElementById('referrals-list');
+            const demoReferrals = [
+                { name: 'John D.', date: '2 days ago', amount: 500 },
+                { name: 'Sarah M.', date: '5 days ago', amount: 1300 },
+                { name: 'Mike O.', date: '1 week ago', amount: 2200 }
+            ];
+            
+            container.innerHTML = demoReferrals.map(ref => `
+                <div class="flex justify-between items-center bg-slate-800/50 rounded-lg p-3">
+                    <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 bg-azuurra-green/20 rounded-full flex items-center justify-center text-xs font-bold">
+                            ${ref.name.charAt(0)}
+                        </div>
+                        <div>
+                            <div class="font-medium text-sm">${ref.name}</div>
+                            <div class="text-xs text-gray-500">${ref.date}</div>
+                        </div>
+                    </div>
+                    <div class="text-azuurra-gold font-semibold text-sm">+₦${(ref.amount * 0.1).toFixed(0)}</div>
+                </div>
+            `).join('');
+        }
+
+        function renderWithdrawalHistory() {
+            const container = document.getElementById('withdrawal-history');
+            const userWithdrawals = withdrawals.filter(w => w.userId === currentUser.id);
+            
+            if (userWithdrawals.length === 0) {
+                container.innerHTML = '<div class="text-gray-400 text-center py-4 text-sm">No withdrawals yet</div>';
+                return;
+            }
+            
+            container.innerHTML = userWithdrawals.map(w => `
+                <div class="flex justify-between items-center bg-slate-800/50 rounded-lg p-3 border-l-4 ${w.status === 'completed' ? 'border-azuurra-green' : 'border-azuurra-gold'}">
+                    <div>
+                        <div class="font-medium text-sm">₦${w.amount.toLocaleString()}</div>
+                        <div class="text-xs text-gray-500">${w.bank} • ${w.account}</div>
+                        <div class="text-xs text-azuurra-green">Fee: ₦${w.fee} | Net: ₦${w.netAmount.toLocaleString()}</div>
+                    </div>
+                    <span class="text-xs px-2 py-1 rounded ${w.status === 'completed' ? 'bg-azuurra-green/20 text-azuurra-green' : 'bg-azuurra-gold/20 text-azuurra-gold'} capitalize">${w.status}</span>
+                </div>
+            `).join('');
+        }
+
+        // Withdrawal Functions with Fee and Account Detection
+        function calculateWithdrawal() {
+            cons
